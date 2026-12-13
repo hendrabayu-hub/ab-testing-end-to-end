@@ -70,8 +70,8 @@ def main() -> None:
         perm_rows.append({"variant": label, "B": Bp, "median_s": t, "p_value": float(p),
                           "z_vs_exact": float((p - p_exact) / np.sqrt(p_exact * (1 - p_exact) / Bp))})
 
-    ser, t_ser = timeit(lambda: bootstrap_parallel(a, b, 200000, SEED, n_workers=1), 2)
-    par, t_par = timeit(lambda: bootstrap_parallel(a, b, 200000, SEED, n_workers=2), 2)
+    ser, t_ser = timeit(lambda: bootstrap_parallel(a, b, 200000, SEED, n_workers=1), 5)
+    par, t_par = timeit(lambda: bootstrap_parallel(a, b, 200000, SEED, n_workers=2), 5)
 
     for rows in (boot_rows, perm_rows):
         base = rows[0]["median_s"]
