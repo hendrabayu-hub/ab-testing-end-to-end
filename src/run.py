@@ -26,6 +26,8 @@ RESULTS = ROOT / "results"
 
 def run(cfg: dict) -> dict:
     name = cfg["name"]
+    for sub in ("tables", "figures", "logs"):
+        (RESULTS / sub).mkdir(parents=True, exist_ok=True)
     log = get_logger(name, RESULTS / "logs" / f"run_{name}.log")
     meta = env_metadata()
     log.info("config %s | seed %d | git %s", cfg["_config_file"], cfg["seed"], meta["git_commit"])
