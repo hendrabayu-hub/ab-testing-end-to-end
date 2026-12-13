@@ -14,7 +14,7 @@ BLUE, RED, GREEN, PURPLE, GREY = "#2a6fb0", "#d1495b", "#3a9d5d", "#8a63b8", "#7
 def _save(fig, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -25,17 +25,17 @@ def plot_ab_summary(boot, ci_perc, T_perm, T_obs, p_perm, diff_post, cred, prob_
     to_pp = 100.0                                   # tampilkan dalam poin persentase
 
     ax = axes[0]
-    ax.hist(boot * to_pp, bins=60, density=True, color=BLUE, alpha=0.75)
-    ax.axvline(delta_hat * to_pp, color=RED, lw=2, label=f"Δ̂ = {delta_hat * to_pp:.2f} pp")
+    ax.hist(boot * to_pp, bins=35, density=True, color=BLUE, alpha=0.75)
+    ax.axvline(delta_hat * to_pp, color=RED, lw=2, label=rf"$\hat\Delta$ = {delta_hat * to_pp:.2f} pp")
     for v in ci_perc:
         ax.axvline(v * to_pp, color="k", ls="--", lw=1)
     ax.axvline(0, color=GREY, lw=1, ls=":")
-    ax.set_title(f"Bootstrap Δ* (B = {boot.size:,})\nCI95 persentil [{ci_perc[0] * to_pp:.2f}, {ci_perc[1] * to_pp:.2f}] pp",
+    ax.set_title(rf"Bootstrap $\Delta^*$ (B = {boot.size:,})" + "\n" + f"CI95 persentil [{ci_perc[0] * to_pp:.2f}, {ci_perc[1] * to_pp:.2f}] pp",
                  fontsize=10)
     ax.set_xlabel("Δ = pB − pA (poin persentase)"); ax.set_ylabel("densitas"); ax.legend(fontsize=8)
 
     ax = axes[1]
-    ax.hist(T_perm * to_pp, bins=60, density=True, color=GREY, alpha=0.7, label="T di bawah H0")
+    ax.hist(T_perm * to_pp, bins=35, density=True, color=GREY, alpha=0.7, label="T di bawah H0")
     ax.axvline(T_obs * to_pp, color=RED, lw=2, label=f"T_obs = {T_obs * to_pp:.2f} pp")
     ax.axvline(-T_obs * to_pp, color=RED, lw=1, ls="--", label="−T_obs")
     ax.set_title(f"Permutation test (B = {T_perm.size:,})\np-value two-sided = {p_perm:.3f}", fontsize=10)
