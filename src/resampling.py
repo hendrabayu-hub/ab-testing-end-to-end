@@ -88,6 +88,29 @@ def perm_test_diff_prop(a: np.ndarray, b: np.ndarray, B: int, rng: np.random.Gen
             "p_value_mcse": float(np.sqrt(p * (1 - p) / B))}, T
 
 
+def perm_test_diff_prop_loop(a: np.ndarray, b: np.ndarray, B: int, rng: np.random.Generator) -> float:
+    """Baseline (Listing 3 materi): satu permutasi penuh per iterasi loop Python. Mengembalikan p-value."""
+    x = np.concatenate([a, b]); n, nA = x.size, a.size
+    T_obs = b.mean() - a.mean()
+    count = 0
+    for _ in range(B):
+        perm = rng.permutation(n)
+        T_b = x[perm[nA:]].mean() - x[perm[:nA]].mean()
+        count += abs(T_b) >= abs(T_obs) - 1e-12
+    return (count + 1) / (B + 1)
+
+
+def perm_test_hypergeom(yA: int, nA: int, yB: int, nB: int, B: int, rng: np.random.Generator) -> float:
+    """Optimasi sufficient statistic: setelah label dipermutasi, jumlah konversi di grup B
+    ~ Hypergeometric(K = yA + yB sukses, N - K gagal, nB diambil). Distribusinya identik dengan
+    permutation test user-level, tetapi tiap replikasi hanya satu bilangan acak."""
+    K, N = yA + yB, nA + nB
+    kB = rng.hypergeometric(K, N - K, nB, size=B)
+    T = kB / nB - (K - kB) / nA
+    T_obs = yB / nB - yA / nA
+    return (int(np.sum(np.abs(T) >= abs(T_obs) - 1e-12)) + 1) / (B + 1)
+
+
 def perm_test_exact(yA: int, nA: int, yB: int, nB: int) -> float:
     """p-value permutasi EKSAK. Di bawah H0, jumlah konversi yang jatuh ke grup B setelah label
     dipermutasi ~ Hypergeometric(N = nA + nB, K = yA + yB, n = nB). Dipakai untuk validasi."""

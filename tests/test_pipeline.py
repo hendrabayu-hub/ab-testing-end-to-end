@@ -54,3 +54,10 @@ def test_same_seed_same_result_different_seed_differs():
     r2 = bootstrap_diff_prop(a, b, 2000, np.random.default_rng(32))
     r3 = bootstrap_diff_prop(a, b, 2000, np.random.default_rng(33))
     assert np.array_equal(r1, r2) and not np.array_equal(r1, r3)
+
+
+def test_sufficient_statistic_versions_agree_with_exact():
+    from src.resampling import perm_test_hypergeom
+    p_exact = perm_test_exact(yA, nA, yB, nB)
+    p = perm_test_hypergeom(yA, nA, yB, nB, 200000, np.random.default_rng(5))
+    assert abs(p - p_exact) < 4 * np.sqrt(p_exact * (1 - p_exact) / 200000)
