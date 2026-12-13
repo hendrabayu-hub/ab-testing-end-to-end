@@ -1,0 +1,23 @@
+{
+  "name": "base",
+  "description": "Konfigurasi utama: data contoh materi, prior seragam Beta(1,1), resampling besar",
+  "seed": 32,
+  "yA": 72,
+  "nA": 1200,
+  "yB": 86,
+  "nB": 1180,
+  "B_boot": 20000,
+  "B_perm": 40000,
+  "a0": 1.0,
+  "b0": 1.0,
+  "S_bayes": 300000,
+  "deltas": [0.0, 0.005, 0.01],
+  "convergence_B": [500, 1000, 2000, 5000, 10000, 20000, 40000],
+  "prior_grid": [
+    {"label": "Beta(1,1) seragam", "a0": 1, "b0": 1},
+    {"label": "Beta(2,2) lemah", "a0": 2, "b0": 2},
+    {"label": "Beta(0.5,0.5) Jeffreys", "a0": 0.5, "b0": 0.5},
+    {"label": "Beta(6,94) informatif, mean 6%", "a0": 6, "b0": 94},
+    {"label": "Beta(60,940) sangat informatif", "a0": 60, "b0": 940}
+  ]
+}

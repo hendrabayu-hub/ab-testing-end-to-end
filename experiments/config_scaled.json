@@ -1,0 +1,15 @@
+{
+  "name": "scaled_n5000",
+  "description": "Skenario desain: tingkat konversi serupa (6.0% vs 7.3%) tetapi n = 5000 per grup",
+  "seed": 34,
+  "yA": 300,
+  "nA": 5000,
+  "yB": 365,
+  "nB": 5000,
+  "B_boot": 20000,
+  "B_perm": 40000,
+  "a0": 1.0,
+  "b0": 1.0,
+  "S_bayes": 300000,
+  "deltas": [0.0, 0.005, 0.01]
+}

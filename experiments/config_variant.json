@@ -1,0 +1,15 @@
+{
+  "name": "variant",
+  "description": "Variasi: seed lain, resampling lebih kecil, prior Beta(2,2) (uji sensitivitas B dan prior)",
+  "seed": 33,
+  "yA": 72,
+  "nA": 1200,
+  "yB": 86,
+  "nB": 1180,
+  "B_boot": 5000,
+  "B_perm": 10000,
+  "a0": 2.0,
+  "b0": 2.0,
+  "S_bayes": 100000,
+  "deltas": [0.0, 0.005, 0.01]
+}
