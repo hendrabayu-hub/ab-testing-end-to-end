@@ -1,0 +1,18 @@
+         120033 function calls in 0.183 seconds
+
+   Ordered by: cumulative time
+   List reduced from 24 to 10 due to restriction <10>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.183    0.183 benchmark.py:51(<lambda>)
+        1    0.136    0.136    0.183    0.183 resampling.py:91(perm_test_diff_prop_loop)
+    10002    0.004    0.000    0.044    0.000 {method 'mean' of 'numpy.ndarray' objects}
+    10002    0.017    0.000    0.041    0.000 _methods.py:115(_mean)
+    10002    0.009    0.000    0.010    0.000 _methods.py:73(_count_reduce_items)
+    10002    0.007    0.000    0.007    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+    20004    0.002    0.000    0.002    0.000 {built-in method builtins.issubclass}
+    10002    0.001    0.000    0.001    0.000 {built-in method builtins.hasattr}
+    10002    0.001    0.000    0.001    0.000 {built-in method builtins.isinstance}
+    10002    0.001    0.000    0.001    0.000 {built-in method numpy.lib.array_utils.normalize_axis_index}
+
+

@@ -78,3 +78,15 @@ python -m src.benchmark                                      # bonus: profiling 
 - **Environment:** versi pinned di `requirements.txt`; versi aktual juga tercatat di setiap JSON.
 - **Validasi:** p-value permutasi Monte Carlo dicek terhadap p-value eksak, dan $P(p_B > p_A)$ Monte Carlo dicek terhadap integrasi numerik.
 - `results/` sengaja di-commit (berbeda dari `.gitignore` contoh di materi) agar hasil dapat diaudit tanpa menjalankan ulang. Angka runtime bergantung pada mesin; angka statistik identik untuk seed dan versi NumPy yang sama.
+
+## Ringkasan hasil
+
+Data: A = 72/1200 (6,00%), B = 86/1180 (7,29%); Δ̂ = +1,29 poin persentase (lift relatif +21%).
+
+| Config | Bootstrap CI95 (persentil) | Wald CI95 | p-value permutasi (eksak) | P(pB > pA \| data) | CrI95 posterior |
+|---|---|---|---|---|---|
+| base (seed 32, B 20k/40k, Beta(1,1)) | [−0,73; 3,30] pp | [−0,71; 3,29] pp | 0,221 (0,217) | 0,896 | [−0,72; 3,30] pp |
+| variant (seed 33, B 5k/10k, Beta(2,2)) | [−0,73; 3,30] pp | [−0,71; 3,29] pp | 0,225 (0,217) | 0,896 | [−0,72; 3,31] pp |
+| scaled_n5000 (rate serupa, n = 5000/grup) | [0,32; 2,28] pp | [0,32; 2,28] pp | 0,011 (0,010) | 0,995 | [0,32; 2,28] pp |
+
+**Kesimpulan:** dengan data saat ini, B lebih baik dengan probabilitas posterior sekitar 90%, tetapi bukti frequentist belum cukup (p ≈ 0,22; CI memuat 0). Power uji hanya sekitar 24%, dan mendeteksi selisih sebesar ini dengan power 80% membutuhkan sekitar 5.900 user per grup. Rekomendasi: lanjutkan eksperimen, atau ambil keputusan berbasis risiko dengan mempertimbangkan expected loss Bayesian.

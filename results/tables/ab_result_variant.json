@@ -1,0 +1,124 @@
+{
+  "config": {
+    "name": "variant",
+    "description": "Variasi: seed lain, resampling lebih kecil, prior Beta(2,2) (uji sensitivitas B dan prior)",
+    "seed": 33,
+    "yA": 72,
+    "nA": 1200,
+    "yB": 86,
+    "nB": 1180,
+    "B_boot": 5000,
+    "B_perm": 10000,
+    "a0": 2.0,
+    "b0": 2.0,
+    "S_bayes": 100000,
+    "deltas": [
+      0.0,
+      0.005,
+      0.01
+    ]
+  },
+  "config_file": "experiments/config_variant.json",
+  "data": {
+    "nA": 1200,
+    "yA": 72,
+    "pA_hat": 0.06,
+    "nB": 1180,
+    "yB": 86,
+    "pB_hat": 0.07288135593220339,
+    "delta_hat": 0.012881355932203395,
+    "relative_lift": 0.21468926553672327,
+    "pooled_p": 0.06638655462184874
+  },
+  "results": {
+    "delta_hat": 0.012881355932203395,
+    "frequentist_analytic": {
+      "wald_ci95": [
+        -0.007131635347532181,
+        0.03289434721193897
+      ],
+      "wald_se": 0.010210897464236842,
+      "z": 1.2620632336030768,
+      "p_value_z": 0.20692603370503382
+    },
+    "bootstrap_nonparametric": {
+      "percentile": [
+        -0.007288841807909611,
+        0.032980225988700575
+      ],
+      "basic": [
+        -0.007217514124293785,
+        0.0330515536723164
+      ],
+      "normal": [
+        -0.0068666308223651745,
+        0.032629342686771964
+      ],
+      "boot_se": 0.010075688589350708,
+      "boot_bias": -4.527118644068184e-05,
+      "prop_boot_le_0": 0.0942
+    },
+    "bootstrap_parametric": {
+      "percentile": [
+        -0.006539548022598866,
+        0.03306532485875705
+      ],
+      "basic": [
+        -0.007302612994350262,
+        0.032302259887005656
+      ],
+      "normal": [
+        -0.006868355086640635,
+        0.03263106695104742
+      ],
+      "boot_se": 0.010076568332187343,
+      "boot_bias": 0.00014693785310733974,
+      "prop_boot_le_0": 0.091
+    },
+    "permutation": {
+      "T_obs": 0.012881355932203395,
+      "count_extreme": 2247,
+      "B": 10000,
+      "p_value": 0.22477752224777522,
+      "p_value_mcse": 0.004174357288732316,
+      "p_value_exact": 0.21738837201562533
+    },
+    "bayes": {
+      "prob_superiority": 0.8957,
+      "prob_superiority_mcse": 0.000966548032950251,
+      "diff_mean": 0.01289910353987471,
+      "credible_interval_95": [
+        -0.007182794953714392,
+        0.0331251914032421
+      ],
+      "prob_delta_gt": {
+        "0.0": 0.8957,
+        "0.005": 0.77961,
+        "0.01": 0.61282
+      },
+      "expected_loss_choose_B": 0.0005057601352520152,
+      "expected_loss_choose_A": 0.013404863675126721,
+      "prob_superiority_exact": 0.8948907309461368
+    },
+    "prior_sensitivity": [],
+    "design": {
+      "power_observed_effect": 0.24335127409847787,
+      "n_per_group_80pct_power": 5867
+    }
+  },
+  "runtime_s": {
+    "bootstrap_s": 0.063,
+    "permutation_s": 0.3053,
+    "bayes_s": 0.0108
+  },
+  "metadata": {
+    "timestamp": "2026-12-13T22:45:47+07:00",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "git_commit": "46659a8"
+  }
+}

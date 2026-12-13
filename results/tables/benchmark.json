@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "timestamp": "2026-12-13T22:46:34+07:00",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "git_commit": "46659a8"
+  },
+  "profile_total_calls": {
+    "bootstrap_loop_B5000": 220013,
+    "permutation_loop_B5000": 120033
+  },
+  "bootstrap": [
+    {
+      "variant": "loop (Listing 1)",
+      "B": 20000,
+      "median_s": 0.4022666955000034,
+      "ci_lo": -0.007203389830508472,
+      "ci_hi": 0.03292372881355932,
+      "se": 0.01017494767996167,
+      "speedup_vs_loop": 1.0
+    },
+    {
+      "variant": "batch indeks (B x n)",
+      "B": 20000,
+      "median_s": 0.2560788760000037,
+      "ci_lo": -0.007288135593220349,
+      "ci_hi": 0.03295197740112995,
+      "se": 0.010159188988655777,
+      "speedup_vs_loop": 1.5708702794368623
+    },
+    {
+      "variant": "sufficient stat: Binomial",
+      "B": 20000,
+      "median_s": 0.0024446439999792346,
+      "ci_lo": -0.007203389830508472,
+      "ci_hi": 0.03305084745762711,
+      "se": 0.01022934422105339,
+      "speedup_vs_loop": 164.5502148793118
+    }
+  ],
+  "permutation": {
+    "p_exact": 0.21738837201562533,
+    "rows": [
+      {
+        "variant": "loop (Listing 3)",
+        "B": 40000,
+        "median_s": 1.4454063324999993,
+        "p_value": 0.22086947826304343,
+        "z_vs_exact": 1.687935981442048,
+        "speedup_vs_loop": 1.0
+      },
+      {
+        "variant": "batch permuted (k x n)",
+        "B": 40000,
+        "median_s": 1.405296698500024,
+        "p_value": 0.22086947826304343,
+        "z_vs_exact": 1.687935981442048,
+        "speedup_vs_loop": 1.028541754949533
+      },
+      {
+        "variant": "sufficient stat: Hipergeometrik",
+        "B": 40000,
+        "median_s": 0.0036354750000100466,
+        "p_value": 0.21746956326091849,
+        "z_vs_exact": 0.03936841181163295,
+        "speedup_vs_loop": 397.58390100220873
+      }
+    ]
+  },
+  "parallel_bootstrap": {
+    "B": 200000,
+    "chunks": 8,
+    "serial_s": 2.7230504219999716,
+    "workers_2_s": 1.3934073490000287,
+    "speedup": 1.9542385964550524,
+    "identical": true
+  }
+}

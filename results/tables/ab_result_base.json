@@ -1,0 +1,191 @@
+{
+  "config": {
+    "name": "base",
+    "description": "Konfigurasi utama: data contoh materi, prior seragam Beta(1,1), resampling besar",
+    "seed": 32,
+    "yA": 72,
+    "nA": 1200,
+    "yB": 86,
+    "nB": 1180,
+    "B_boot": 20000,
+    "B_perm": 40000,
+    "a0": 1.0,
+    "b0": 1.0,
+    "S_bayes": 300000,
+    "deltas": [
+      0.0,
+      0.005,
+      0.01
+    ],
+    "convergence_B": [
+      500,
+      1000,
+      2000,
+      5000,
+      10000,
+      20000,
+      40000
+    ],
+    "prior_grid": [
+      {
+        "label": "Beta(1,1) seragam",
+        "a0": 1,
+        "b0": 1
+      },
+      {
+        "label": "Beta(2,2) lemah",
+        "a0": 2,
+        "b0": 2
+      },
+      {
+        "label": "Beta(0.5,0.5) Jeffreys",
+        "a0": 0.5,
+        "b0": 0.5
+      },
+      {
+        "label": "Beta(6,94) informatif, mean 6%",
+        "a0": 6,
+        "b0": 94
+      },
+      {
+        "label": "Beta(60,940) sangat informatif",
+        "a0": 60,
+        "b0": 940
+      }
+    ]
+  },
+  "config_file": "experiments/config_base.json",
+  "data": {
+    "nA": 1200,
+    "yA": 72,
+    "pA_hat": 0.06,
+    "nB": 1180,
+    "yB": 86,
+    "pB_hat": 0.07288135593220339,
+    "delta_hat": 0.012881355932203395,
+    "relative_lift": 0.21468926553672327,
+    "pooled_p": 0.06638655462184874
+  },
+  "results": {
+    "delta_hat": 0.012881355932203395,
+    "frequentist_analytic": {
+      "wald_ci95": [
+        -0.007131635347532181,
+        0.03289434721193897
+      ],
+      "wald_se": 0.010210897464236842,
+      "z": 1.2620632336030768,
+      "p_value_z": 0.20692603370503382
+    },
+    "bootstrap_nonparametric": {
+      "percentile": [
+        -0.007274011299435029,
+        0.033036723163841805
+      ],
+      "basic": [
+        -0.007274011299435015,
+        0.03303672316384182
+      ],
+      "normal": [
+        -0.00716107905320458,
+        0.03292379091761137
+      ],
+      "boot_se": 0.01022592003909263,
+      "boot_bias": -4.195621468933847e-06,
+      "prop_boot_le_0": 0.1004
+    },
+    "bootstrap_parametric": {
+      "percentile": [
+        -0.0065257768361581875,
+        0.032358757062146894
+      ],
+      "basic": [
+        -0.006596045197740104,
+        0.03228848870056498
+      ],
+      "normal": [
+        -0.006855259313737139,
+        0.032617971178143926
+      ],
+      "boot_se": 0.01006988669262315,
+      "boot_bias": -3.1673728813595703e-06,
+      "prop_boot_le_0": 0.0983
+    },
+    "permutation": {
+      "T_obs": 0.012881355932203395,
+      "count_extreme": 8850,
+      "B": 40000,
+      "p_value": 0.2212694682632934,
+      "p_value_mcse": 0.00207550771305344,
+      "p_value_exact": 0.21738837201562533
+    },
+    "bayes": {
+      "prob_superiority": 0.8957833333333334,
+      "prob_superiority_mcse": 0.0005578397411908296,
+      "diff_mean": 0.01286573009964159,
+      "credible_interval_95": [
+        -0.007196745768631929,
+        0.033027348663009666
+      ],
+      "prob_delta_gt": {
+        "0.0": 0.8957833333333334,
+        "0.005": 0.7803066666666667,
+        "0.01": 0.61075
+      },
+      "expected_loss_choose_B": 0.0005103821712504736,
+      "expected_loss_choose_A": 0.013376112270892065,
+      "prob_superiority_exact": 0.8960113626569769
+    },
+    "prior_sensitivity": [
+      {
+        "label": "Beta(1,1) seragam",
+        "a0": 1,
+        "b0": 1,
+        "prob_superiority": 0.8960113626569769
+      },
+      {
+        "label": "Beta(2,2) lemah",
+        "a0": 2,
+        "b0": 2,
+        "prob_superiority": 0.8948907309461368
+      },
+      {
+        "label": "Beta(0.5,0.5) Jeffreys",
+        "a0": 0.5,
+        "b0": 0.5,
+        "prob_superiority": 0.8965767812452509
+      },
+      {
+        "label": "Beta(6,94) informatif, mean 6%",
+        "a0": 6,
+        "b0": 94,
+        "prob_superiority": 0.8884999742770159
+      },
+      {
+        "label": "Beta(60,940) sangat informatif",
+        "a0": 60,
+        "b0": 940,
+        "prob_superiority": 0.828351710647741
+      }
+    ],
+    "design": {
+      "power_observed_effect": 0.24335127409847787,
+      "n_per_group_80pct_power": 5867
+    }
+  },
+  "runtime_s": {
+    "bootstrap_s": 0.2325,
+    "permutation_s": 1.2604,
+    "bayes_s": 0.0299
+  },
+  "metadata": {
+    "timestamp": "2026-12-13T22:45:40+07:00",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "git_commit": "46659a8"
+  }
+}

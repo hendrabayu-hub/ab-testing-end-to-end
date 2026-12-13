@@ -1,0 +1,8 @@
+2026-12-13 22:45:40 | INFO | config experiments/config_base.json | seed 32 | git 46659a8
+2026-12-13 22:45:40 | INFO | env: python 3.13.18, numpy 2.5.3, scipy 1.18.1
+2026-12-13 22:45:40 | INFO | data: pA=72/1200=0.0600, pB=86/1180=0.0729, delta_hat=0.01288
+2026-12-13 22:45:40 | INFO | bootstrap B=20000: CI95 persentil [-0.00727, 0.03304], SE=0.01023 (0.23 s)
+2026-12-13 22:45:42 | INFO | permutation B=40000: p=0.2213 (MCSE 0.0021), p eksak=0.2174 (1.26 s)
+2026-12-13 22:45:42 | INFO | bayes Beta(1.0,1.0) S=300000: P(pB>pA)=0.8958 (eksak 0.8960), CrI95 [-0.00720, 0.03303]
+2026-12-13 22:45:46 | INFO | konvergensi: B = [500, 1000, 2000, 5000, 10000, 20000, 40000]
+2026-12-13 22:45:46 | INFO | selesai: tables/ab_result_base.json, figures/ab_summary_base.png, logs/run_base.log

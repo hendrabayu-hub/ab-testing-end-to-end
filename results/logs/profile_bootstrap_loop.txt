@@ -1,0 +1,18 @@
+         220013 function calls in 0.154 seconds
+
+   Ordered by: cumulative time
+   List reduced from 27 to 10 due to restriction <10>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.154    0.154 benchmark.py:50(<lambda>)
+        1    0.063    0.063    0.154    0.154 resampling.py:32(bootstrap_diff_prop_loop)
+    20000    0.010    0.000    0.047    0.000 fromnumeric.py:3325(prod)
+    10000    0.004    0.000    0.042    0.000 {method 'mean' of 'numpy.ndarray' objects}
+    10000    0.017    0.000    0.038    0.000 _methods.py:115(_mean)
+    20000    0.020    0.000    0.037    0.000 fromnumeric.py:66(_wrapreduction)
+    30000    0.014    0.000    0.014    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+    10000    0.008    0.000    0.010    0.000 _methods.py:73(_count_reduce_items)
+    20000    0.007    0.000    0.007    0.000 {built-in method builtins.getattr}
+    20000    0.002    0.000    0.002    0.000 {method 'items' of 'dict' objects}
+
+

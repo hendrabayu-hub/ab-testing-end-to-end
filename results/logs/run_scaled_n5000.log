@@ -1,0 +1,7 @@
+2026-12-13 22:45:49 | INFO | config experiments/config_scaled.json | seed 34 | git 46659a8
+2026-12-13 22:45:49 | INFO | env: python 3.13.18, numpy 2.5.3, scipy 1.18.1
+2026-12-13 22:45:49 | INFO | data: pA=300/5000=0.0600, pB=365/5000=0.0730, delta_hat=0.01300
+2026-12-13 22:45:50 | INFO | bootstrap B=20000: CI95 persentil [0.00320, 0.02280], SE=0.00498 (1.44 s)
+2026-12-13 22:45:56 | INFO | permutation B=40000: p=0.0109 (MCSE 0.0005), p eksak=0.0102 (5.97 s)
+2026-12-13 22:45:56 | INFO | bayes Beta(1.0,1.0) S=300000: P(pB>pA)=0.9954 (eksak 0.9955), CrI95 [0.00322, 0.02281]
+2026-12-13 22:45:57 | INFO | selesai: tables/ab_result_scaled_n5000.json, figures/ab_summary_scaled_n5000.png, logs/run_scaled_n5000.log
