@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environment
+.venv/
+venv/
+.env
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Data mentah (tidak dipakai; data agregat ada di config)
+data/raw/
+data/processed/
+
+# Catatan: results/ SENGAJA di-commit agar hasil dapat diaudit tanpa menjalankan ulang
